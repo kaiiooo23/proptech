@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: light;
+    --kost-mint: #cfe8d6;
+    --kost-ink: #121210;
+    --kost-green: #2e8c42;
+    --kost-amber: #e8a030;
+    --kost-red: #c03a3a;
+    --kost-paper: #fffefa;
+}
+
+html {
+    background: var(--kost-mint);
+}
+
+body {
+    margin: 0;
+    background: var(--kost-mint);
+    color: var(--kost-ink);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-feature-settings: 'ss01' on;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--kost-green);
+    outline-offset: 3px;
+}
+
+.font-display {
+    font-family: 'Archivo', sans-serif;
+    letter-spacing: -0.025em;
+}
+
+.font-data {
+    font-family: 'Space Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.font-ledger-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.015em;
+}
+
+.font-ledger-body {
+    font-family: Inter, sans-serif;
+}
+
+.font-ledger-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.font-ledger-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.ledger-cell {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #0a0a0a;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 50%), inset 0 -2px 8px rgb(10 10 10 / 6%);
+}
+
+.brutal-border {
+    border: 2px solid var(--kost-ink);
+}
+
+.brutal-border-heavy {
+    border: 3px solid var(--kost-ink);
+}
+
+.brutal-shadow {
+    box-shadow: 4px 4px 0 var(--kost-ink);
+}
+
+.brutal-shadow-lg {
+    box-shadow: 6px 6px 0 var(--kost-ink);
+}
+
+.brutal-card {
+    border: 2px solid var(--kost-ink);
+    background: var(--kost-paper);
+    box-shadow: 4px 4px 0 var(--kost-ink);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.brutal-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--kost-ink);
+}
+
+.brutal-button {
+    border: 2px solid var(--kost-ink);
+    box-shadow: 3px 3px 0 var(--kost-ink);
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.brutal-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--kost-ink);
+}
+
+.paper-grid {
+    background-image:
+        linear-gradient(rgb(18 18 16 / 5%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(18 18 16 / 5%) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.stagger-enter {
+    animation: queue-enter 420ms cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: var(--stagger-delay, 0ms);
+}
+
+.stamp-pop {
+    animation: stamp-pop 520ms cubic-bezier(.16, 1.3, .3, 1) both;
+}
+
+.detail-swap-enter-active,
+.detail-swap-leave-active {
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.detail-swap-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.detail-swap-leave-to {
+    opacity: 0;
+    transform: translateY(-5px);
+}
+
+@keyframes queue-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stamp-pop {
+    0% { opacity: 0; transform: scale(2.6) rotate(-14deg); }
+    72% { opacity: .92; transform: scale(.94) rotate(-5deg); }
+    100% { opacity: .88; transform: scale(1) rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
